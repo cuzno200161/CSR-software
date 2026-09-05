@@ -1,4 +1,12 @@
-# CSR-Alpha: Software for Global Optimization of Engineering and Biomedical Systems
+# CSR-Based Global Optimization Software: CSR-G Opt
+
+## Menu
+
+[I: The Complex Systems Response (CSR) Equation](#i-the-complex-systems-response-csr-equation) · [II: Optimization](#ii-optimization) · [III: Terminology and Process Flow](#iii-terminology-and-process-flow) · [IV: Workflow](#iv-workflow) · [V: References](#v-references) · [VI: Contributors](#vi-contributors)
+
+## Citation Information
+
+If you cite CSR or this software in a paper, please [open an issue](https://github.com/cuzno200161/CSR-software/issues/new) and provide your name, email address, publication date, and paper title.
 
 A software platform for generating Orthogonal Array Composite Design (OACD) experiments, analyzing the Complex Systems Response (CSR) equation, and optimizing multi-parameter systems.
 
@@ -16,7 +24,7 @@ By downloading or using this software, the user acknowledges and agrees to these
 
 ---
 
-# Overview
+# I. The Complex Systems Response (CSR) Equation
 
 Most scientific and engineering challenges, including personalized medicine, fall within the domain of complex systems, an emergent field of physics that gained prominence in the 1970s. Complex systems consist of numerous interacting components that self-organize into dynamic, nonlinear structures exhibiting emergent properties.
 
@@ -24,6 +32,8 @@ Directly linking these emergent properties to the underlying interacting compone
 
 ### The Inductive Approach
 Inspired by Isaac Newton’s inductive reasoning prior to formulating the laws of motion, we adopt a similar strategy to infer emergent properties from patterns observed in nature. Specifically, the relationship between emergent properties (e.g., therapeutic efficacy in medicine) and parameter space (e.g., drug-dose combinations) exhibits a smooth, continuous surface that can be represented by the Complex Systems Response (CSR) equation.
+
+## II. Optimization
 
 Optimization in high-dimensional parameter spaces is challenging because the number of possible parameter combinations grows exponentially. For a system with $P$ parameters and $M$ levels for each parameter, the traditional search space forms a huge $M^P$ space. If a trial-and-error approach is adapted, it is a daunting task to search through the entire space for the optimal parameter-level combination.
 
@@ -53,7 +63,7 @@ instead of exhaustively searching the entire parameter space.
 
 ---
 
-# Terminology
+# III. Terminology and Process Flow
 
 ## 1. Complex Systems Response (CSR) Equation
 A deterministic, second-order nonlinear equation that quantitatively maps how multiple interacting parameters lead to an emergent system property. It acts as the transfer function between system inputs and outputs.
@@ -123,7 +133,7 @@ This saves orders of magnitude of effort, time, and cost compared to searching t
 
 ---
 
-# Workflow
+# IV. Workflow
 
 ## 1. OACD Table Generation
 Use OACD generation to create correct runs for your experiment.
@@ -133,9 +143,8 @@ Use OACD generation to create correct runs for your experiment.
 2. Select **Number of Factors** – number of variables in the system.
 3. Select **Table Size** – this scales the number of runs in the experiment.
 4. Under **Factor Min/Max**, set min and max values for each factor. Alternatively, you can import extremum from a `.xlsx` file.
-5. If you only need a certain amount of factors to be non-zero, you can remove all experiments with more using **Max Nonzero Factors**.
-6. If a limitation is needed (ex: `C1 + C2 + C3 < 100`), add a limit in **Parameter Limits**, then select that limit next to the corresponding factors in Factor Min/Max.
-7. Click **Generate OACD Table!** You may then **Export as Excel** to have your experiment runs as a `.xlsx` file.
+5. If a limitation is needed (ex: `C1 + C2 + C3 < 100`), add a limit in **Parameter Limits**, then select that limit next to the corresponding factors in Factor Min/Max.
+6. Click **Generate OACD Table!** You may then **Export as Excel** to have your experiment runs as a `.xlsx` file.
 
 ---
 
@@ -219,3 +228,15 @@ The application provides:
 * Experimental reduction through OACD
 
 ---
+
+## V. References
+
+1. L. Yan, J. H. Khong, A. Kostadinov, W.-J. Chen, J. Y. H. Fuh, and C.-M. Ho, “Directly Mapping Interacting Components to Complex Systems’ Emergent Properties,” *arXiv preprint* arXiv:2510.10881, 2025.
+2. X. T. Ding, H. Q. Xu, C. Hopper, J. Yang, and C.-M. Ho, “Use of Fractional Factorial Designs in Antiviral Drug Studies,” *Quality and Reliability Engineering International*, 2012. https://doi.org/10.1002/qre.1308
+
+## VI. Contributors
+
+* Xinyang Tong — University of California, Los Angeles
+* Ming-Yuan Lo — University of California, Los Angeles
+* Wen-Jun Chen — National Tsinghua University
+* Lina Yan — National University of Singapore

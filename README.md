@@ -2,7 +2,7 @@
 
 ## Menu
 
-[I: The Complex Systems Response (CSR) Equation](#i-the-complex-systems-response-csr-equation) · [II: Optimization](#ii-optimization) · [III: Terminology and Process Flow](#iii-terminology-and-process-flow) · [IV: Workflow](#iv-workflow) · [V: References](#v-references) · [VI: Contributors](#vi-contributors)
+[I: The Complex Systems Response (CSR) Equation](#i-the-complex-systems-response-csr-equation) · [II: Optimization](#ii-optimization) · [III: Terminology and Process Flow](#iii-terminology-and-process-flow) · [IV: Workflow](#iv-workflow) · [Download / Build Executables](#download--build-executables) · [V: References](#v-references) · [VI: Contributors](#vi-contributors)
 
 ## Citation Information
 
@@ -226,6 +226,40 @@ The application provides:
 * Multi-objective optimization
 * Coefficient sensitivity analysis
 * Experimental reduction through OACD
+
+---
+
+# Download / Build Executables
+
+Prebuilt binaries are produced by GitHub Actions for this repository:
+
+**https://github.com/cuzno200161/CSR-software**
+
+### Download from GitHub Actions
+1. Open the [Actions](https://github.com/cuzno200161/CSR-software/actions) tab.
+2. Open the latest **Build Executables** run.
+3. Download:
+   - `CSR-G-Opt-windows` → contains `CSR-G-Opt.exe`
+   - `CSR-G-Opt-macos` → contains `CSR-G-Opt-macos.zip` (unzip to get `CSR-G-Opt.app`)
+
+Tagged releases (`v*`) also attach these files under [Releases](https://github.com/cuzno200161/CSR-software/releases).
+
+### Build locally
+
+**macOS**
+```bash
+./build_macos.sh
+open dist/CSR-G-Opt.app
+```
+If Gatekeeper blocks the unsigned app: right-click → **Open**.
+
+**Windows**
+```bat
+build_windows.bat
+```
+Output: `dist\CSR-G-Opt.exe`
+
+Requires Python 3.10+ (3.12 recommended). Dependencies are installed from `requirements.txt` into a local `.venv`.
 
 ---
 

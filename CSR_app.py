@@ -2203,8 +2203,8 @@ class CSRApp:
 
         # Process each term and classify it
         for i, (coef, bits) in enumerate(zip(beta, bits_array)):
-            if abs(coef) < 1e-7:
-                continue  # Skip negligible terms
+            if coef == 0:
+                continue  # Skip exactly-zero terms only
 
             term_type = self._classify_term(bits)
             term_str = self._format_term(coef, bits, n_factors)
@@ -3113,8 +3113,8 @@ class CSRApp:
 
         # Process each term and classify it
         for i, (coef, bits) in enumerate(zip(beta, bits_array)):
-            if abs(coef) < 1e-7:
-                continue  # Skip negligible terms
+            if coef == 0:
+                continue  # Skip exactly-zero terms only
 
             term_type = self._classify_term(bits)
             term_str = self._format_term(coef, bits, n_factors)
@@ -3212,7 +3212,7 @@ class CSRApp:
         
         # Handle constant term
         if sum(bits) == 0:
-            return f"{coef:+.4f}"[1:] if coef >= 0 else f"{coef:+.4f}"
+            return f"{coef:.17g}"
         
         # For non-constant terms, collect factor components
         for j in range(n_factors):
@@ -3228,7 +3228,7 @@ class CSRApp:
         
         # Format the coefficient and term
         abs_coef = abs(coef)
-        term_str = f"{abs_coef:.4f}"
+        term_str = f"{abs_coef:.17g}"
         if term_parts:
             term_str += f" × {' × '.join(term_parts)}"
         

@@ -96,7 +96,7 @@ When there are more than one outcomes that need to be optimized, multiple object
 The maximum or minimum point on the CSR surface representing the best achievable system performance under given constraints.
 
 ## 9. Normalization
-Normalization reduces the parameter range to standard scale intervals of either `[-1, 1]` or `[0, 1]`.
+Normalization reduces the parameter range to the standard `[0, 1]` interval (recommended), or can be turned off.
 
 ---
 
@@ -169,7 +169,7 @@ Use OACD generation to create correct runs for your experiment.
 
 ## 3. Configure Settings
 1. **Global Optimum:** Select between `Maximum`, `Minimum`, `Maximum absolute value` and `Minimum absolute value`.
-2. **Normalization:** Select between `[-1, 1]` and `[0, 1]`.
+2. **Normalization:** Select `[0, 1] (recommended)` or `No normalization`.
 3. **Parameter or Outcome?:** Under *Parameter or Outcome?*, select if the column belongs to parameter, outcome, or ignore. If more than one outcome columns are chosen, then multiple objective optimization is automatically activated.
 4. **Parameter Limits:** If a parameter limitation is to be set (for example, `C1 + C2 + C3 < 100`), navigate to the *Parameter Limits Section*, click the checkbox if the factor should be included in that limit, set the limit value at *CSR Factor Limits*, and click *add limit*. If a limit needs to be removed, click on *Remove selected* or *Clear all*.
 5. After all is set, click on **Run Analysis Process**.

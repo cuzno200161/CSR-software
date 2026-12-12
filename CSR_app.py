@@ -221,9 +221,9 @@ class CSRApp:
         self.weight_combo.current(0)
         
         ttk.Label(left_frame, text="Normalization:").pack(anchor='w', padx=5)
-        self.norm_select = ttk.Combobox(left_frame, values=["[-1, 1]", "[0, 1]", "No normalization"], state="readonly", font=self.entry_font)
+        self.norm_select = ttk.Combobox(left_frame, values=["[0, 1] (recommended)", "No normalization"], state="readonly", font=self.entry_font)
         self.norm_select.pack(fill='x', padx=5, pady=(2,10))
-        self.norm_select.current(1)  # Default to [0, 1]
+        self.norm_select.current(0)  # Default to [0, 1]
 
         # === Show All Factor Combinations Option ===
         self.show_all_combinations_var = tk.BooleanVar(value=False)  # Default to showing all
@@ -897,7 +897,7 @@ class CSRApp:
                 range_val = self.norm_x_max - self.norm_x_min
                 range_val[range_val == 0] = 1
                 X_fit = 2 * (X_fit - self.norm_x_min) / range_val - 1
-            elif norm_type == "[0, 1]":
+            elif norm_type == "[0, 1] (recommended)":
                 self.norm_x_min = X_fit.min(axis=0)
                 self.norm_x_max = X_fit.max(axis=0)
                 range_val = self.norm_x_max - self.norm_x_min
@@ -938,7 +938,7 @@ class CSRApp:
             if norm_type == "[-1, 1]":
                 bounds_opt = [(-1, 1)] * n_factors
                 x0_opt = np.zeros(n_factors)
-            elif norm_type == "[0, 1]":
+            elif norm_type == "[0, 1] (recommended)":
                 bounds_opt = [(0, 1)] * n_factors
                 x0_opt = np.full(n_factors, 0.5)
             else:  # "No normalization"
@@ -1064,7 +1064,7 @@ class CSRApp:
                             # Recalculate the objective value with the new solution
                             if self.norm_select.get() == "[-1, 1]":
                                 new_x_norm = 2 * (new_x - self.norm_x_min) / (self.norm_x_max - self.norm_x_min) - 1
-                            elif self.norm_select.get() == "[0, 1]":
+                            elif self.norm_select.get() == "[0, 1] (recommended)":
                                 new_x_norm = (new_x - self.norm_x_min) / (self.norm_x_max - self.norm_x_min)
                             else:
                                 new_x_norm = new_x
@@ -1258,7 +1258,7 @@ class CSRApp:
                 for result_col, func_data in self.result_functions.items():
                     if func_data['norm_type'] == "[-1, 1]":
                         x_norm = 2 * (point - func_data['x_min']) / (func_data['x_max'] - func_data['x_min']) - 1
-                    elif func_data['norm_type'] == "[0, 1]":
+                    elif func_data['norm_type'] == "[0, 1] (recommended)":
                         x_norm = (point - func_data['x_min']) / (func_data['x_max'] - func_data['x_min'])
                     else:
                         x_norm = point
@@ -1343,7 +1343,7 @@ class CSRApp:
                     range_val = x_max - x_min
                     range_val[range_val == 0] = 1
                     X_fit = 2 * (X_fit - x_min) / range_val - 1
-                elif norm_type == "[0, 1]":
+                elif norm_type == "[0, 1] (recommended)":
                     range_val = x_max - x_min
                     range_val[range_val == 0] = 1
                     X_fit = (X_fit - x_min) / range_val
@@ -1435,7 +1435,7 @@ class CSRApp:
                     # Evaluate individual CSR function in its normalized space
                     if func_data['norm_type'] == "[-1, 1]":
                         x_norm = 2 * (x - func_data['x_min']) / (func_data['x_max'] - func_data['x_min']) - 1
-                    elif func_data['norm_type'] == "[0, 1]":
+                    elif func_data['norm_type'] == "[0, 1] (recommended)":
                         x_norm = (x - func_data['x_min']) / (func_data['x_max'] - func_data['x_min'])
                     else:
                         x_norm = x
@@ -2085,7 +2085,7 @@ class CSRApp:
                         # Normalize for each function
                         if func_data['norm_type'] == "[-1, 1]":
                             x_norm = 2 * (x_point - func_data['x_min']) / (func_data['x_max'] - func_data['x_min']) - 1
-                        elif func_data['norm_type'] == "[0, 1]":
+                        elif func_data['norm_type'] == "[0, 1] (recommended)":
                             x_norm = (x_point - func_data['x_min']) / (func_data['x_max'] - func_data['x_min'])
                         else:
                             x_norm = x_point
@@ -2332,7 +2332,7 @@ class CSRApp:
                         x_normalized = self.extremum_point['x_normalized']
                         if self.norm_select.get() == "[-1, 1]":
                             extremum_x_orig_for_plotting = (x_normalized + 1) / 2 * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
-                        elif self.norm_select.get() == "[0, 1]":
+                        elif self.norm_select.get() == "[0, 1] (recommended)":
                             extremum_x_orig_for_plotting = x_normalized * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
                         else:
                             extremum_x_orig_for_plotting = x_normalized
@@ -2545,7 +2545,7 @@ class CSRApp:
                         # Convert normalized values back to original scale for constraint
                         if norm_type == "[-1, 1]":
                             x_orig = (x_norm + 1) / 2 * (norm_max - norm_min) + norm_min
-                        elif norm_type == "[0, 1]":
+                        elif norm_type == "[0, 1] (recommended)":
                             x_orig = x_norm * (norm_max - norm_min) + norm_min
                         else:
                             x_orig = x_norm
@@ -2566,7 +2566,7 @@ class CSRApp:
                         # Convert normalized values back to original scale for constraint
                         if norm_type == "[-1, 1]":
                             x_orig = (x_norm + 1) / 2 * (norm_max - norm_min) + norm_min
-                        elif norm_type == "[0, 1]":
+                        elif norm_type == "[0, 1] (recommended)":
                             x_orig = x_norm * (norm_max - norm_min) + norm_min
                         else:
                             x_orig = x_norm
@@ -2594,7 +2594,7 @@ class CSRApp:
                 # Convert to original scale
                 if self.norm_select.get() == "[-1, 1]":
                     res_orig = (res.x + 1) / 2 * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
-                elif self.norm_select.get() == "[0, 1]":
+                elif self.norm_select.get() == "[0, 1] (recommended)":
                     res_orig = res.x * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
                 else:
                     res_orig = res.x
@@ -2692,7 +2692,7 @@ class CSRApp:
                                     # Convert to original scale for constraint
                                     if norm_type == "[-1, 1]":
                                         x_orig = (x_full + 1) / 2 * (norm_max - norm_min) + norm_min
-                                    elif norm_type == "[0, 1]":
+                                    elif norm_type == "[0, 1] (recommended)":
                                         x_orig = x_full * (norm_max - norm_min) + norm_min
                                     else:
                                         x_orig = x_full
@@ -2734,7 +2734,7 @@ class CSRApp:
                 # Convert to original scale
                 if self.norm_select.get() == "[-1, 1]":
                     res_orig = (x_final + 1) / 2 * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
-                elif self.norm_select.get() == "[0, 1]":
+                elif self.norm_select.get() == "[0, 1] (recommended)":
                     res_orig = x_final * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
                 else:
                     res_orig = x_final
@@ -2799,7 +2799,7 @@ class CSRApp:
                         # Convert normalized values back to original scale for constraint
                         if norm_type == "[-1, 1]":
                             x_orig = (x_norm + 1) / 2 * (norm_max - norm_min) + norm_min
-                        elif norm_type == "[0, 1]":
+                        elif norm_type == "[0, 1] (recommended)":
                             x_orig = x_norm * (norm_max - norm_min) + norm_min
                         else:
                             x_orig = x_norm
@@ -2820,7 +2820,7 @@ class CSRApp:
                         # Convert normalized values back to original scale for constraint
                         if norm_type == "[-1, 1]":
                             x_orig = (x_norm + 1) / 2 * (norm_max - norm_min) + norm_min
-                        elif norm_type == "[0, 1]":
+                        elif norm_type == "[0, 1] (recommended)":
                             x_orig = x_norm * (norm_max - norm_min) + norm_min
                         else:
                             x_orig = x_norm
@@ -2841,7 +2841,7 @@ class CSRApp:
                         # Convert normalized values back to original scale for constraint
                         if norm_type == "[-1, 1]":
                             x_orig = (x_norm + 1) / 2 * (norm_max - norm_min) + norm_min
-                        elif norm_type == "[0, 1]":
+                        elif norm_type == "[0, 1] (recommended)":
                             x_orig = x_norm * (norm_max - norm_min) + norm_min
                         else:
                             x_orig = x_norm
@@ -2880,7 +2880,7 @@ class CSRApp:
                 # Convert result to original scale for verification
                 if self.norm_select.get() == "[-1, 1]":
                     res_orig = (res.x + 1) / 2 * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
-                elif self.norm_select.get() == "[0, 1]":
+                elif self.norm_select.get() == "[0, 1] (recommended)":
                     res_orig = res.x * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
                 else:
                     res_orig = res.x
@@ -2895,7 +2895,7 @@ class CSRApp:
             # Calculate the final value - USE NORMALIZED VALUES DIRECTLY
             if self.norm_select.get() == "[-1, 1]":
                 res_orig = (res.x + 1) / 2 * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
-            elif self.norm_select.get() == "[0, 1]":
+            elif self.norm_select.get() == "[0, 1] (recommended)":
                 res_orig = res.x * (self.norm_x_max - self.norm_x_min) + self.norm_x_min
             else:
                 res_orig = res.x
@@ -3079,7 +3079,7 @@ class CSRApp:
         
         if norm_type == "[-1, 1]":
             result = 2 * (x_original_np - self.norm_x_min) / range_val - 1
-        elif norm_type == "[0, 1]":
+        elif norm_type == "[0, 1] (recommended)":
             result = (x_original_np - self.norm_x_min) / range_val
         else:
             result = x_original_np
@@ -3097,7 +3097,7 @@ class CSRApp:
         range_val = self.norm_x_max - self.norm_x_min
         if norm_type == "[-1, 1]":
             return (x_fitting_np + 1) / 2 * range_val + self.norm_x_min
-        elif norm_type == "[0, 1]":
+        elif norm_type == "[0, 1] (recommended)":
             return x_fitting_np * range_val + self.norm_x_min
         return x_fitting_np
 
